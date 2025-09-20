@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau</title>
+</head>
+<body>
+    <table border="1">
+        <caption>Tableau vide</caption>
+        <thead>
+
+        </thead>
+        <tbody id="tableau">
+
+        </tbody>
+        <tfoot>
+
+        </tfoot>
+    </table>
+    <script>
+        let daniel="daniel matondo"
+        let tableau=document.getElementById("tableau")
+        let tr1=document.createElement("tr")
+        let tr2=document.createElement("tr")
+        
+       let td1=tr1.insertCell("0")
+         td1.id='td1' 
+       
+         let td2=tr2.insertCell('0')
+             td2.id='td2'
+        td2.innerHTML="Matondo"
+        td1.innerHTML=daniel
+        tableau.appendChild(tr1)
+        tableau.appendChild(tr2)
+
+    </script>
+</body>
+</html>

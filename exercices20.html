@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercice 18</title>
+</head>
+<body>
+  <h2>10 nombres aléatoires (0 à 10)</h2>
+  <ul id="liste"></ul>
+  <p id="resultat"></p>
+
+  <script>
+    let liste = document.getElementById("liste");
+    let compteur = 0; // Compte combien de fois 10 apparaît
+
+    for (let i = 0; i < 10; i++) {
+      let nombre = Math.floor(Math.random() * 11); // 0 à 10 inclus
+      let li = document.createElement("li");
+      li.textContent = nombre;
+      liste.appendChild(li);
+
+      if (nombre === 10) {
+        compteur++;
+      }
+    }
+
+    // Affichage du résultat dans la page HTML
+    document.getElementById("resultat").textContent =
+      "Le nombre 10 est apparu " + compteur + " fois.";
+  </script>
+</body>
+</html>

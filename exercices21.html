@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercice 20</title>
+</head>
+<body>
+  <h2>Changement de couleur de fond aléatoire</h2>
+  <button onclick="changerCouleur()">Changer de couleur</button>
+
+  <script>
+    function changerCouleur() {
+      // Génération d'une couleur hexadécimale aléatoire
+      let couleur = "#" + Math.floor(Math.random() * 16777215).toString(16);
+      document.body.style.backgroundColor = couleur;
+    }
+
+    // Appliquer directement une couleur au chargement de la page
+    changerCouleur();
+  </script>
+</body>
+</html>

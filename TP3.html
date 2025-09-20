@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>TP3 - Formulaire avec vérification</title>
+  <script>
+    function Verif() {
+      let prenom = document.getElementById("prenom").value.trim();
+      let nom = document.getElementById("nom").value.trim();
+      let cin = document.getElementById("cin").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let niveau = document.getElementById("niveau").value;
+      let modules = document.querySelectorAll("input[name='modules']:checked");
+
+      // Vérifier champs vides
+      if (prenom === "" || nom === "" || cin === "" || email === "") {
+        alert("Tous les champs (Prénom, Nom, CIN, Email) doivent être remplis.");
+        return false;
+      }
+
+      // Vérification du Nom : majuscule initiale + minuscules après
+      let regexNom = /^[A-Z][a-z]+$/;
+      if (!regexNom.test(nom)) {
+        alert("Le Nom doit commencer par une majuscule suivie de minuscules.");
+        return false;
+      }
+
+      // Vérification du Prénom : tout en majuscules (seul le premier mot obligatoire)
+      let regexPrenom = /^[A-Z]+(\s[A-Z]+)?$/;
+      if (!regexPrenom.test(prenom)) {
+        alert("Le Prénom doit être en majuscules (ex: JEAN ou JEAN PAUL).");
+        return false;
+      }
+
+      // Vérification CIN : exactement 8 chiffres
+      let regexCIN = /^[0-9]{8}$/;
+      if (!regexCIN.test(cin)) {
+        alert("Le CIN doit contenir exactement 8 chiffres.");
+        return false;
+      }
+
+      // Vérification Email : doit contenir '@' et '.'
+      if (email.indexOf("@") === -1 || email.indexOf(".") === -1) {
+        alert("L'adresse e-mail doit contenir '@' et '.'");
+        return false;
+      }
+
+      // Vérification Niveau : Secondaire par défaut
+      if (niveau !== "Secondaire") {
+        alert("Le niveau doit être Secondaire par défaut.");
+        return false;
+      }
+
+      // Vérification Modules : max 2
+      if (modules.length > 2) {
+        alert("Vous pouvez sélectionner au maximum deux modules.");
+        return false;
+      }
+
+      alert("Formulaire validé avec succès ✅");
+      return true;
+    }
+  </script>
+  <style>
+    body{
+      background-image: url("Visualization\ data.PNG");
+      color:beige;
+    }
+    form{
+      width: 500px;
+      margin-left: 100px;
+      border:1px solid black;
+      background-color: rgba(12,12,12,0.2);
+      box-shadow: 2px 12px 12px rgba(12,21,12,0.12);
+      border-radius: 3px;
+    }
+    h2{
+      margin-left:200px;
+    }
+    form label,input{
+      margin-top: 10px;
+      padding:10px;
+      border-radius: 2px;
+      font-size: 20px;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    form input[type="text"]{
+      box-shadow: -6px 4px 0px rgba(12,12,12,0.12);
+      margin-top:20px;
+      
+      
+    }
+    form input[type="checkbox"]{
+      border-radius: 10px;
+      color:yellow;
+      margin-left: 2px;
+    
+}
+input[type="submit"]{
+  background-color: rgb(9, 107, 146);
+  color:white;
+  border-radius:10px;
+  margin-top: -10px;
+  margin-left:10px;
+  margin-bottom: 10px;
+  width:200px;
+}
+
+
+  </style>
+</head>
+<body>
+
+  
+  <h2>Formulaire d'inscription</h2>
+  <form onsubmit="return Verif();">
+    <label for="prenom">Prénom :</label>
+    <input type="text" id="prenom" name="prenom"><br><br>
+
+    <label for="nom">Nom :</label>
+    <input type="text" id="nom" name="nom"><br><br>
+
+    <label for="cin">CIN :</label>
+    <input type="text" id="cin" name="cin" maxlength="8"><br><br>
+
+    <label for="email">Email :</label>
+    <input type="text" id="email" name="email"><br><br>
+
+    <label for="niveau">Niveau :</label>
+    <select id="niveau" name="niveau">
+      <option value="Secondaire" selected>Secondaire</option>
+      <option value="Universitaire">Universitaire</option>
+      <option value="Professionnel">Professionnel</option>
+    </select><br><br>
+
+    <fieldset>
+      <legend>Modules de formation (max 2)</legend>
+      <input type="checkbox" name="modules" value="JS"> JavaScript<br>
+      <input type="checkbox" name="modules" value="HTML"> HTML<br>
+      <input type="checkbox" name="modules" value="CSS"> CSS<br>
+      <input type="checkbox" name="modules" value="PHP"> PHP<br>
+    </fieldset>
+    <br>
+
+    <input type="submit" value="Envoyer">
+  </form>
+  <img src="" alt="">
+</body>
+</html>

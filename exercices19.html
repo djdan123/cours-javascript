@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nombre 10</title>
+</head>
+<body>
+    <h1>le nombrs 10 sera affciher dans le console</h1>
+    <ul id="uli">
+
+    </ul>
+</body>
+<script>
+    function listapuces(){
+        const ulf =document.getElementById('uli')
+            ulf.textContent ='';
+            for(i=0;i<10;i++){
+                const lif=document.createElement('li')
+                    let dan=lif.textContent=Math.floor(Math.random()*11)
+                    if(dan==10){
+                        console.log(dan+"fait partie du tirage de ce  nombre10")
+                    }
+                    ulf.appendChild(lif)
+            }
+    }
+    document.addEventListener('DOMContentLoaded',listapuces)
+</script>
+</html>

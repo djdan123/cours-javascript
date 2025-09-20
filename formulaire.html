@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        form{
+            display: inline-block;
+            width: 500px;
+        
+            background-color: wheat;
+            box-shadow: 1px 1px 1px rgba(245, 222, 179, 0.993);
+        }
+        h1{
+            font-weight:bolder;
+            font-variant-caps: all-small-caps;
+            margin-left:100px;
+            display:;
+        }
+        form label{
+            margin:10px;
+            padding:10px;
+        }
+        form input{
+            margin: 10px;
+            padding:10px;
+        }
+        .forms{
+         width:500px;
+         background-color: white;
+         border:1px solid black;
+         margin-left:200px;
+         
+        }
+        .parent{
+            display: flex;
+            width:1200px;
+        }
+    </style>
+   
+</head>
+<body>
+    <div class="parent">
+        <div class="forms">
+
+            <h1>forumilaire Simple</h1>
+            
+
+           
+    <form onsubmit="return validerFormulaire()">
+        <label for="DAN"> prenom
+            <input type="text" id="DAN" name="prenom">
+        </label><br>
+        <label for="DAN"> Nom
+            <input type="text" id="DAN1" name="Nom">
+        </label><br>
+        <label for="DAN"> Email
+            <input type="email" id="DAN2" name="email">
+        </label><br>
+        <label for="DAN"> Mod de passe
+            <input type="password" id="DAN3" name="mot de passe">
+        </label><br>
+        <label for="genre">Genre:</label>
+        <select name="genre" id="genre">
+            <option value="Homme">Homme</option>
+            <option value="Femme">Femme</option>
+            <option value="Autres">Autres</option>
+        </select>
+        <br>
+        <label for="contact">Preferenxes de contact:
+        </label>
+        <label for="contact">telephone</label>
+        <input type="radio" name="contact" id="contact2" value="telephone" checked>
+        <label for="contact2">Email</label>
+        <input type="radio" name="contact" id="contact" value="email" required><br>
+          <label for="commentaires">commentaires:<textarea name="commentaires" id="commentaires" value="mettez votre commentaire ici"></textarea></label>
+          <span id="compteur">caracteres:</span>
+       <input name="submit" type="submit" id="button"  value="enregistre">
+       <label for="Date">Date : <input type="date" name="Date" id="Date"></label>
+       <label for="check">Condition d'utilisation accepte<input type="checkbox" name="Check" id="check" value="condition"></label>    
+    </form>
+    
+     </div>
+     <div class="table">
+        <table border="1">
+        <thead>
+        <tr>
+        <th>nom</th>
+        <th>prenom</th>
+        <th>email</th>
+        <th>password</th>
+        <th>Genre</th>
+        <th>contact</th>
+        <th>commentaire</th>
+        <th>Date</th>
+        <th>checkbox</th>
+        </tr>
+         </thead>
+         <tbody id="bod1">
+
+         </tbody>
+         <tfoot>
+
+         </tfoot>
+     
+
+    </table>
+
+     </div>
+     </div>
+     <script>
+
+      /*  function validerFormulaire() {
+            let prenom = document.getElementById("DAN").value
+            let nom = document.getElementById("DAN1").value
+            let email = document.getElementById("DAN2").value
+            let mot= document.getElementById("DAN3").value
+            let checkbox=document.getSelection('input=[name="check"]:checked').value
+            if (prenom=="" ||nom==""||email==""||mot==""||checkbox==""){
+                alert("!! you need to complety all champ")
+                return false;
+            }
+            return true;
+            
+        }
+       /* function afficherDonnees(){
+            event.preventDefault();
+            let prenom = document.getElemntById("DAN").value 
+            let nom = document.getElementById("DAN1").value
+            let email = document.getElementById("DAN2").value
+            let mot= document.getElemtnById("DAN3").value
+           let result = "prenom:" + prenom + "<br>" + 
+                        "nom:" + nom + "<br>"+
+                        "email :" + email + "<br>"
+                        "mot : " + mot + "<br>"
+                        
+        }*/
+                        
+       button.addEventListener('click',(e)=>{
+            e.preventDefault()
+            let nomx=document.getElementById("DAN1").value
+            let prenomx=document.getElementById("DAN").value
+            let emailx=document.getElementById("DAN2").value
+            let motx=document.getElementById("DAN3").value
+            let optionx=document.getElementById("genre").value//pour le type selector des input 
+            let choice=document.querySelector('input[name="contact"]:checked').value //pour le type radio des input
+            let textarea=document.getElementById("commentaires").value
+            let date=document.getElementById("Date").value
+            let check=document.getElementById("check").checked
+
+            if(prenomx ==""||nomx==""|| motx == ""||!check ){
+                alert("tous les champs doivent etre remplis et les conditions d'utilisation doivent etre coche")
+                return false;
+            }
+            
+            //pour compter le nombre carractere d'une cahine de caracteres 
+            /*function comptercaracteres(){
+                        let commentaires =document.getElementById("commentaires").value;
+                        let compteur= commentaires.length;
+                       Compteurs = document.getElementById("compteur").innerText = compteur;
+                       document.body.innerHTML= Compteurs
+
+                    }
+            let span= comptercaracteres();
+            let caracteres=span
+                */
+            
+            let nomss="prenom:"+prenomx +'<br>'+
+                        "nom:"+nomx+
+                        "email"+emailx+
+                        "mot"+motx+
+                        "genre"+optionx+
+                        "contact"+choice+
+                        "textearea"+textarea
+                        "date"+date+
+                        "check"+check
+
+                         console.log(nomss)
+                         alert(nomss)
+
+                     
+                        // document.body.innerText=nomss
+                        //les le collonnes et les cellues automatique du tableau 
+                        let bod1=document.getElementById("bod1")
+                         let tr1=document.createElement("tr")
+                         let td1=tr1.insertCell("0")
+                            td1.id= 'td1'
+                        let td2=tr1.insertCell("1")
+                            td2.id='td2'
+                        let td3=tr1.insertCell('2')
+                            td3.id='td3'
+                        let td4=tr1.insertCell('3')
+                            td4.id='td4'
+                        let td5=tr1.insertCell('4')
+                            td5.id='td5'
+                        let td6=tr1.insertCell('5')
+                            td6.id='td6'
+                        let td7=tr1.insertCell('6')
+                            td7.id='td7'
+                        let td8=tr1.insertCell('7')
+                            td8.id='td8'
+                        let td9=tr1.insertCell('8')
+                            td9.id='td9'
+                       
+
+                        //l'affichage dans le tableau 
+                        td1.innerHTML=nomx
+                        td2.innerHTML=prenomx
+                        td3.innerHTML=emailx
+                        td4.innerHTML=motx
+                        td5.innerHTML=optionx
+                        td6.innerHTML=choice
+                        td7.innerHTML=textarea    
+                        td8.innerHTML=date
+                        td9.innerHTML=check
+
+                        bod1.appendChild(tr1)
+                     
+
+
+                    }   
+                    
+        )
+        
+    
+    </script>
+</body>
+</html>

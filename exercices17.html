@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau avec prompt</title>
+</head>
+<body>
+    <table border="1">
+        <caption>tableau avec aucun ligne</caption>
+        <thead></thead>
+        <tbody id="tableau">
+
+        </tbody>
+        <tfoot>
+
+        </tfoot>
+    </table>
+    <script>
+        let daniel="daniel"
+        let xligne=prompt("ecrire les nombre de ligne")
+       let xcolonne=prompt("ecrire le nombre de colonnes")
+       let tableau=document.getElementById("tableau")
+       for(let i=0;i<xligne;i++){ 
+        let tr=document.createElement('tr')    
+              for(let j=0;j<xcolonne;j++){
+                let td1=tr.insertCell("0")
+                    td1.id='td1'
+                td1.innerHTML=daniel
+            }
+            tableau.appendChild(tr)
+        }
+    </script>
+</body>
+</html>
